@@ -1,0 +1,604 @@
+@font-face {
+  font-family: 'SourceSerifPro';
+  src: url('../../public/fonts/source_serif_pro/SourceSerifPro-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SourceSerifPro';
+  src: url('../../public/fonts/source_serif_pro/SourceSerifPro-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'SourceSerifPro';
+  src: url('../../public/fonts/source_serif_pro/SourceSerifPro-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SourceSerifPro';
+  src: url('../../public/fonts/source_serif_pro/SourceSerifPro-BoldItalic.ttf') format('truetype');
+  font-weight: bold;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../../public/fonts/inter/Inter-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../../public/fonts/inter/Inter-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+
+
+:root {
+  --max-width: 1100px;
+  --border-radius: 12px;
+  --font-mono: ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono',
+    'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro',
+    'Fira Mono', 'Droid Sans Mono', 'Courier New', monospace;
+
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+
+  --primary-glow: conic-gradient(
+    from 180deg at 50% 50%,
+    #16abff33 0deg,
+    #0885ff33 55deg,
+    #54d6ff33 120deg,
+    #0071ff33 160deg,
+    transparent 360deg
+  );
+  --secondary-glow: radial-gradient(
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0)
+  );
+
+  --tile-start-rgb: 239, 245, 249;
+  --tile-end-rgb: 228, 232, 233;
+  --tile-border: conic-gradient(
+    #00000080,
+    #00000040,
+    #00000030,
+    #00000020,
+    #00000010,
+    #00000010,
+    #00000080
+  );
+
+  --callout-rgb: 238, 240, 241;
+  --callout-border-rgb: 172, 175, 176;
+  --card-rgb: 180, 185, 188;
+  --card-border-rgb: 131, 134, 135;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+
+    --primary-glow: radial-gradient(rgba(1, 65, 255, 0.4), rgba(1, 65, 255, 0));
+    --secondary-glow: linear-gradient(
+      to bottom right,
+      rgba(1, 65, 255, 0),
+      rgba(1, 65, 255, 0),
+      rgba(1, 65, 255, 0.3)
+    );
+
+    --tile-start-rgb: 2, 13, 46;
+    --tile-end-rgb: 2, 5, 19;
+    --tile-border: conic-gradient(
+      #ffffff80,
+      #ffffff40,
+      #ffffff30,
+      #ffffff20,
+      #ffffff10,
+      #ffffff10,
+      #ffffff80
+    );
+
+    --callout-rgb: 20, 20, 20;
+    --callout-border-rgb: 108, 108, 108;
+    --card-rgb: 100, 100, 100;
+    --card-border-rgb: 200, 200, 200;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body.dark {
+  background: #000;
+  color: #fff;
+}
+
+html,
+body {
+  max-width: 100vw;
+  color-scheme: dark;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'SourceSerifPro', serif;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+p, a {
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nextui-checkbox-container {
+  border: 2px solid #0072F5;
+}
+
+
+.desktop,
+.mobile {
+  opacity: 0;
+}
+
+@media only screen and (min-width: 1280px) {
+  .desktop {
+    opacity: 1;
+  }
+}
+
+@media only screen and (max-width: 1279px) {
+  .mobile {
+    opacity: 1;
+  }
+}
+
+
+
+
+
+#animated_text {
+  max-width: 500px;
+}
+
+@media (min-width: 767px) {
+  #animated_text {
+    width: 550px;
+  }
+}
+
+.landing_page_sections {
+  min-height: 95vh;
+  padding: 5vw;
+}
+
+@media (min-width: 1400px) {
+  .reverseSection {
+    flex-direction: row-reverse;
+  }
+}
+
+#landing_container {
+  background: url('../../public/images/storySpinnerAI_bg.jpg');
+  /*background-attachment: fixed;*/
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 98vh;
+}
+
+#featuresArt {
+  background: url('../../public/images/bg_space.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+#learnMore_section {
+  background: url('../../public/images/storySpinnerAI_bg_forest.jpg');
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  background-size: cover;
+} 
+
+#preSignUpForm_section {
+  background: url('../../public/images/storySpinnerAI_bg_underwater.jpg');
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#landingPagePricing {
+  position: relative;
+}
+
+#landingPagePricingArt {
+  position: absolute;
+  bottom: 15%;
+  right: 3%;
+}
+
+@media (min-width: 1400px) {
+  .reverseSection {
+    flex-direction: row-reverse;
+  }
+}
+
+.createNewStoryBackground {
+  transition: all 1.5s ease;
+  background: url('/images/storySpinnerAI_bg.jpg');
+  background-position: center;
+  background-size: cover;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+}
+
+.createNewStoryBackground .createNewStoryBackgroundEffect {
+  backdrop-filter: grayscale(65%);
+  transition: all 1.5s ease;
+}
+
+.createNewStoryBackground .createNewStoryBackgroundEffect:hover {
+  backdrop-filter: grayscale(0%);
+  transition: all 0.15s ease;
+}
+
+.createNewStoryBackground h2 {
+  scale: 1;
+  letter-spacing: inherit;
+  transition: all 0.5s ease;
+}
+
+
+button:disabled {
+  background: #ffffff;
+  border: 2px solid #a6c9f1;
+  color: #a6c9f1;
+}
+
+
+
+
+.navbarCredits {
+  width: auto;
+  white-space: nowrap;
+  background: #102C4C /*blue100*/ ;
+  color: #fff;
+  padding: 0.25rem 1.5rem;
+  border-radius: 2rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+@media screen and (min-width: 767px) {
+  .navbarCredits {
+    padding: 0.75rem 1.5rem;
+    margin-bottom: 0px;
+  }
+}
+
+.appMaxWidth {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.articlesMaxWidth {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#storyContainer {
+  color: #102C4C /*blue100*/;
+  padding: 0rem;
+  border-radius: 2rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 767px) {
+  #storyContainer {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+.redDressBackground {
+  background: #ffffff ;
+  background-image: url("../../public/images/bottom_art_white_1.png");
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+#mainStoryInput {
+  width: 100%;
+}
+
+.storyDivider {
+  background: #e6e6e6;
+  color: #cccccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 1px;
+  width: 100%;
+  margin: 0.75rem 1.5rem;
+}
+
+.storyDivider span {
+  background: #ffffff /*blue100*/ ;
+  padding: 0 0.5rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+#storySuggestions {
+  min-height: 224px;
+}
+
+.storybookText {
+  font-family: 'Vollkorn', serif;
+  font-size: 1.33rem!important;
+  line-height: 1.35;
+  letter-spacing: 0.01rem;
+}
+
+@media screen and (max-width: 767px) {
+  .storybookText {
+    font-size: 1.2rem!important;
+    line-height: 1.15;
+  }
+}
+
+
+.pageSection {
+  height: 90%;
+}
+
+#pageContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  padding: 0.75rem 1.5rem;
+}
+
+@media screen and (max-width: 767px) {
+  .mobilePaddingRemove {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.pageIndicator {
+  width: 33px;
+  height: 4px;
+  display: inline-block;
+}
+
+.storybookPage {
+  display: flex;
+  justify-content: center;
+}
+
+.cursorPointer {
+  cursor: pointer;
+}
+
+.fadedOpacity {
+  opacity: 0.33;
+}
+
+.narratorPill {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 50px;
+  margin: 5px;
+  align-items: center;
+  border: 3px solid #eaeaea;
+  transition: all 0.15s;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.narratorPill.selected {
+  border: 3px solid #0072F5;
+  transition: all 0.15s;
+}
+
+.storybookImage {
+  margin: 0 auto;
+  border-radius: 15px;
+}
+
+.storybookImageFailed {
+  background: #efefef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-sizing: border-box;
+  width: 512px;
+  height: 512px;
+  text-align: center;
+}
+
+.storybookImageFailed p {
+  cursor: pointer;
+  position: relative;
+  z-index: 1000;
+}
+
+.narratorSprite {
+  width: 30px;
+  height: 30px;
+}
+
+@media (min-width: 767px) {
+  .narratorSprite {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.pageChangeBtn {
+  position: relative;
+  z-index: 100;
+}
+
+.mute-button {
+  cursor: pointer;
+}
+
+
+
+
+
+/* General scroll bar styling for WebKit browsers */
+::-webkit-scrollbar {
+  width: 10px; /* width of the scrollbar */
+  height: 10px; /* height of the scrollbar (for horizontal scrollbars) */
+}
+
+/* Scrollbar track (background) */
+::-webkit-scrollbar-track {
+  background-color: transparent; /* color of the track */
+  border-radius: 10px; /* roundness of the track's corners */
+}
+
+/* Scrollbar thumb (the moving part) */
+::-webkit-scrollbar-thumb {
+  background-color: rgb(200, 200, 200); /* color of the thumb */
+  border-radius: 10px; /* roundness of the thumb's corners */
+  border: 2px solid transparent; /* add a transparent border to prevent a white line appearing when the thumb is pressed */
+  background-clip: padding-box; /* clip the background to the padding box to prevent the background from extending to the border */
+}
+
+/* Scrollbar thumb when hovered */
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(180, 180, 180); /* change the color of the thumb when it's hovered */
+}
+
+
+
+
+
+/* Animations */
+.fade-in-top-0 {-webkit-animation:fade-in-top .3s cubic-bezier(.39,.575,.565,1.000) both;animation:fade-in-top .3s cubic-bezier(.39,.575,.565,1.000) both}
+.fade-in-top-1 {-webkit-animation:fade-in-top .3s cubic-bezier(.39,.575,.565,1.000) .1s both;animation:fade-in-top .3s cubic-bezier(.39,.575,.565,1.000).1s both}
+.fade-in-top-2 {-webkit-animation:fade-in-top .3s cubic-bezier(.39,.575,.565,1.000) .2s both;animation:fade-in-top .3s cubic-bezier(.39,.575,.565,1.000).2s both}
+@-webkit-keyframes fade-in-top{0%{-webkit-transform:translateY(-10px);transform:translateY(-10px);opacity:0}100%{-webkit-transform:translateY(0);transform:translateY(0);opacity:1}}@keyframes fade-in-top{0%{-webkit-transform:translateY(-10px);transform:translateY(-10px);opacity:0}100%{-webkit-transform:translateY(0);transform:translateY(0);opacity:1}}
+
+.rotate-center{-webkit-animation:rotate-center infinite linear both; animation:rotate-center infinite linear both}
+@-webkit-keyframes rotate-center{0%{-webkit-transform:rotate(-360deg);transform:rotate(-360deg);}100%{-webkit-transform:rotate(0);transform:rotate(0);}}@keyframes rotate-center{0%{-webkit-transform:rotate(-360deg);transform:rotate(-360deg);}100%{-webkit-transform:rotate(0);transform:rotate(0);}}
+
+.scale-in-bottom{-webkit-animation:scale-in-bottom .3s cubic-bezier(.25,.46,.45,.94) both;animation:scale-in-bottom .3s cubic-bezier(.25,.46,.45,.94) both}
+@-webkit-keyframes scale-in-bottom{0%{-webkit-transform:scale(0);transform:scale(0);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}100%{-webkit-transform:scale(1);transform:scale(1);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}}@keyframes scale-in-bottom{0%{-webkit-transform:scale(0);transform:scale(0);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}100%{-webkit-transform:scale(1);transform:scale(1);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}}
+.scale-out-bottom{-webkit-animation:scale-out-bottom .3s cubic-bezier(.55,.085,.68,.53) both;animation:scale-out-bottom .3s cubic-bezier(.55,.085,.68,.53) both}
+@-webkit-keyframes scale-out-bottom{0%{-webkit-transform:scale(1);transform:scale(1);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}100%{-webkit-transform:scale(0);transform:scale(0);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}}@keyframes scale-out-bottom{0%{-webkit-transform:scale(1);transform:scale(1);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}100%{-webkit-transform:scale(0);transform:scale(0);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:1}}
+
+
+
+.delay-animation-1 {
+  animation-delay: 0.1s!important;
+}
+.delay-animation-2 {
+  animation-delay: 0.2s!important;
+}
+.delay-animation-3 {
+  animation-delay: 0.3s!important;
+}
+.delay-animation-4 {
+  animation-delay: 0.4s!important;
+}
+.delay-animation-5 {
+  animation-delay: 0.5s!important;
+}
+.delay-animation-6 {
+  animation-delay: 0.6s!important;
+}
+.delay-animation-7 {
+  animation-delay: 0.7s!important;
+}
+.delay-animation-8 {
+  animation-delay: 0.8s!important;
+}
+.delay-animation-9 {
+  animation-delay: 0.9s!important;
+}
+
+.fade-in-bottom{-webkit-animation:fade-in-bottom .2s ease-out both;animation:fade-in-bottom .2s ease-out both}
+@-webkit-keyframes fade-in-bottom{0%{-webkit-transform:translateY(10px);transform:translateY(10px);opacity:0;transform: translateZ(0)}100%{-webkit-transform:translateY(0);transform:translateY(0);opacity:1;transform: translateZ(0)}}@keyframes fade-in-bottom{0%{-webkit-transform:translateY(10px);transform:translateY(10px);opacity:0;transform: translateZ(0)}100%{-webkit-transform:translateY(0);transform:translateY(0);opacity:1;transform: translateZ(0)}}
+.bounce-in-bck{-webkit-animation:bounce-in-bck 1s both;animation:bounce-in-bck 1s both}
+
+ @-webkit-keyframes bounce-in-bck{
+  0%{-webkit-transform:scale(1.5);transform:scale(1.5);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in;opacity:0.5}
+  38%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out;opacity:1}
+  55%{-webkit-transform:scale(1.25);transform:scale(1.25);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}
+  72%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}
+  81%{-webkit-transform:scale(1.12);transform:scale(1.12);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}
+  89%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}
+  95%{-webkit-transform:scale(1.04);transform:scale(1.04);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}
+  100%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}
+}
+@keyframes bounce-in-bck{
+  0%{-webkit-transform:scale(1.5);transform:scale(1.5);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in;opacity:0.5}
+  38%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out;opacity:1}
+  55%{-webkit-transform:scale(1.25);transform:scale(1.25);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}
+  72%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}
+  81%{-webkit-transform:scale(1.12);transform:scale(1.12);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}
+  89%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}
+  95%{-webkit-transform:scale(1.04);transform:scale(1.04);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}
+  100%{-webkit-transform:scale(1);transform:scale(1);-webkit-animation-timing-function:ease-out;animation-timing-function:ease-out}
+}
+
+.fade-enter {
+  opacity: 0;
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms;
+}
+
+.fade-exit {
+  opacity: 1;
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}

@@ -1,0 +1,9 @@
+node_modules/
+
+env
+.env
+config.js
+
+firebase.js
+
+storyspinnerai-dev-firebase.json
